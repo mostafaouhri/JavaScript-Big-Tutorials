@@ -2,7 +2,7 @@
 let sliderImages = Array.from(document.querySelectorAll('.slider-container img'));
 
 // get number of slides 
-const numberOfSlides = sliderImages.length;
+let numberOfSlides = sliderImages.length;
 
 // set current slide 
 let currentSlide = 1;
@@ -40,23 +40,35 @@ let indicators = document.getElementById('indicators');
 indicators.appendChild(ul);
 let paginationBullets = Array.from(document.querySelectorAll('#pagination-ul li'));
 
+// loop through all bullets items  
+for (let i = 0; i < paginationBullets.length; i++) {
+    paginationBullets[i].onclick = function () {
+        currentSlide = +(this.getAttribute('data-index'));
+        theChecker();
+    };
+};
+
 // trigger the checker function 
 theChecker();
 
 // previous slide function 
 function previousSlide() {
-    if (currentSlide > 1) {
+    if (previousBtn.classList.contains('disabled')) {
+        return true;
+    } else {
         currentSlide--;
+        theChecker();
     };
-    theChecker();
 };
 
 // next slide function 
 function nextSlide() {
-    if (currentSlide < numberOfSlides) {
+    if (nextBtn.classList.contains('disabled')) {
+        return true;
+    } else {
         currentSlide++;
+        theChecker();
     };
-    theChecker();
 };
 
 // create the checker function

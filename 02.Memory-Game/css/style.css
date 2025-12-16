@@ -58,6 +58,10 @@ body {
     margin: 20px auto;
 }
 
+.Memory-Game-blocks.no-click {
+    pointer-events: none;
+}
+
 .Memory-Game-blocks .game-block {
     height: 200px;
     cursor: pointer;
@@ -111,7 +115,9 @@ body {
     -webkit-backface-visibility: hidden;
 }
 
-.Memory-Game-blocks .game-block.is-flipped {
+.Memory-Game-blocks .game-block.is-flipped,
+.Memory-Game-blocks .game-block.has-match {
+    pointer-events: none;
     transform: rotateY(180deg);
     -webkit-transform: rotateY(180deg);
     -moz-transform: rotateY(180deg);

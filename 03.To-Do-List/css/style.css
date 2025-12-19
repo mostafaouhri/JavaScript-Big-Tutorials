@@ -165,3 +165,24 @@ body {
 .task-stats .completed-tasks span {
     background-color: #03A9F4;
 }
+
+/* start sweet-alert  */
+button.swal2-confirm {
+    background-color: #009688;
+}
+
+button.swal2-confirm:hover {
+    background-color: #006f65;
+}
+
+.swal2-warning {
+    border-color: red;
+    color: red;
+}
+
+.swal2-icon.swal2-warning.swal2-icon-show {
+    color: #009688;
+    border-color: #009688;
+}
+
+/* end sweet-alert  */

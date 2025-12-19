@@ -1,9 +1,9 @@
 /*
-[1] => use sweet alert if input is empty (js plugin)
+[1] => use sweet alert if input is empty (js plugin) [Done]
 [2] => check if task is exist  [done somehow]
 [3] => create delete all tasks button [Done]
 [4] => create finish all tasks button [Done]
-[5] => add tasks to the local storage
+[5] => add tasks to the local storage [Done]
 */
 
 // setting up variables 
@@ -32,7 +32,10 @@ window.onload = function () {
 addBtn.onclick = function () {
 
     if (theInput.value.length === 0) {
-        console.log('No Value');
+        swal.fire({
+            title: "No Value",
+            icon: "error",
+        });
     } else {
 
         // // [2] => check if task is exist
@@ -74,6 +77,10 @@ addBtn.onclick = function () {
             addToLocaleStorage()
         } else {
             console.log('The task already exist !'); // add sweet alert here
+            swal.fire({
+                title: "The task already exist !",
+                icon: "warning"
+            });
         };
     };
 };

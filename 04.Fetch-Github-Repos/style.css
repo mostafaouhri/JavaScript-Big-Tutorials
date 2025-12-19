@@ -78,3 +78,15 @@ body {
 .repos-container .show-data .repo-box span {
     background-color: #009688;
 }
+
+@media (max-width:720px) {
+    .repos-container {
+        width: 100%;
+    }
+
+    .repos-container .get-repos {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+}

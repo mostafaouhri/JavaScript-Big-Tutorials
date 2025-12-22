@@ -51,6 +51,8 @@ hr {
     border-bottom: 4px solid #222;
     position: relative;
     margin: auto;
+    left: -60px;
+    display: none;
 }
 
 .hangman-draw .the-draw .the-stand::before {
@@ -63,6 +65,14 @@ hr {
     left: 50%;
 }
 
+.hangman-draw .the-draw .the-stand {
+    display: none;
+}
+
+.hangman-draw .the-draw .the-hang {
+    display: none;
+}
+
 .hangman-draw .the-draw .the-hang::before {
     content: "";
     position: absolute;
@@ -71,7 +81,6 @@ hr {
     width: 100px;
     left: 30px;
     top: 15px;
-
 }
 
 .hangman-draw .the-draw .the-hang::after {
@@ -92,9 +101,10 @@ hr {
     top: 45px;
     border: 4px dashed #222;
     border-radius: 50%;
+    display: none;
 }
 
-.hangman-draw .the-draw .the-man .head {
+.hangman-draw .the-draw .head {
     width: 50px;
     height: 50px;
     border: 4px solid #222;
@@ -102,18 +112,24 @@ hr {
     position: absolute;
     left: 105px;
     top: 55px;
+    display: none;
 }
 
-.hangman-draw .the-draw .the-man .body {
+.hangman-draw .the-draw .body {
     width: 4px;
     height: 110px;
     background-color: #222;
     position: absolute;
     top: 105px;
     left: 130px;
+    display: none;
 }
 
-.hangman-draw .the-draw .the-man .hands::before {
+.hangman-draw .the-draw .hands {
+    display: none;
+}
+
+.hangman-draw .the-draw .hands::before {
     left: 85px;
     transform: rotate(30deg);
     -webkit-transform: rotate(30deg);
@@ -122,7 +138,7 @@ hr {
     -o-transform: rotate(30deg);
 }
 
-.hangman-draw .the-draw .the-man .hands::after {
+.hangman-draw .the-draw .hands::after {
     left: 130px;
     transform: rotate(330deg);
     -moz-transform: rotate(330deg);
@@ -131,8 +147,8 @@ hr {
     -webkit-transform: rotate(330deg);
 }
 
-.hangman-draw .the-draw .the-man .hands::before,
-.hangman-draw .the-draw .the-man .hands::after {
+.hangman-draw .the-draw .hands::before,
+.hangman-draw .the-draw .hands::after {
     content: '';
     position: absolute;
     width: 50px;
@@ -141,7 +157,11 @@ hr {
     top: 140px;
 }
 
-.hangman-draw .the-draw .the-man .legs::before {
+.hangman-draw .the-draw .legs {
+    display: none;
+}
+
+.hangman-draw .the-draw .legs::before {
     left: 85px;
     transform: rotate(-30deg);
     -webkit-transform: rotate(-30deg);
@@ -150,7 +170,7 @@ hr {
     -o-transform: rotate(-30deg);
 }
 
-.hangman-draw .the-draw .the-man .legs::after {
+.hangman-draw .the-draw .legs::after {
     left: 130px;
     transform: rotate(30deg);
     -webkit-transform: rotate(30deg);
@@ -159,8 +179,8 @@ hr {
     -o-transform: rotate(30deg);
 }
 
-.hangman-draw .the-draw .the-man .legs::before,
-.hangman-draw .the-draw .the-man .legs::after {
+.hangman-draw .the-draw .legs::before,
+.hangman-draw .the-draw .legs::after {
     content: '';
     position: absolute;
     width: 50px;
@@ -169,10 +189,46 @@ hr {
     top: 223px;
 }
 
+.hangman-draw.wrong-1 .the-draw {
+    display: block;
+}
+
+.hangman-draw.wrong-2 .the-stand {
+    display: block;
+}
+
+.hangman-draw.wrong-3 .the-hang {
+    display: block;
+}
+
+.hangman-draw.wrong-4 .the-rope {
+    display: block;
+}
+
+.hangman-draw.wrong-5 .head {
+    display: block;
+}
+
+.hangman-draw.wrong-6 .body {
+    display: block;
+}
+
+.hangman-draw.wrong-7 .hands {
+    display: block;
+}
+
+.hangman-draw.wrong-8 .legs {
+    display: block;
+}
+
 .letters {
     flex: 1;
     padding: 15px;
     text-align: center;
+}
+
+.letters.finished {
+    pointer-events: none;
 }
 
 .letters .letter-box {
@@ -242,4 +298,16 @@ hr {
     -moz-transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
     -o-transform: translate(-50%, -50%);
+}
+.popup{
+    position: fixed;
+    background-color: #009688;
+    padding: 100px 20px;
+    width: 80%;
+    top: 10%;
+    left: 10%;
+    text-align: center;
+    font-size: 40px;
+    border: 1px solid #ccc;
+    color: white;
 }

@@ -51,6 +51,9 @@ letterAndSpace.forEach(letter => {
 // set wrong attempts
 let wrongAttempts = 0;
 
+// select the draw element
+let theDraw = document.querySelector('.hangman-draw');
+
 // handle clicking on letters
 document.addEventListener('click', (e) => {
     // set the Choose status
@@ -67,6 +70,33 @@ document.addEventListener('click', (e) => {
                 document.querySelectorAll('.letters-guess span')[index].innerHTML = letter;
             };
         });
+        // if letter is wrong 
+        if (theStatus === false) {
+            wrongAttempts++;
+
+            // add class "wrong" to the draw element
+            theDraw.classList.add(`wrong-${wrongAttempts}`);
+
+            // play 'fail' sound 
+            document.getElementById('fail').play();
+            if (wrongAttempts === 8) {
+                endGame();
+                lettersContainer.classList.add('finished');
+            };
+        } else {
+            // play 'success' sound 
+            document.getElementById('success').play();
+        };
     };
-    console.log(theStatus);
+    // console.log(theStatus);
 });
+
+function endGame() {
+    let div = document.createElement('div'),
+        divText = document.createTextNode(`Game Over, The Word Is : ${randomValueName}`);
+
+    div.append(divText);
+    div.className = 'popup';
+
+    document.body.appendChild(div);
+};

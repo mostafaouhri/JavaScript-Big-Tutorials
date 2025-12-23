@@ -76,7 +76,6 @@ addBtn.onclick = function () {
             calcTasks();
             addToLocaleStorage()
         } else {
-            console.log('The task already exist !'); // add sweet alert here
             swal.fire({
                 title: "The task already exist !",
                 icon: "warning"

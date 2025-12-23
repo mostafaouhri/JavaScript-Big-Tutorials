@@ -1,0 +1,35 @@
+{
+    "programming": [
+        "php",
+        "js",
+        "go",
+        "cpp",
+        "C",
+        "python",
+        "java"
+    ],
+    "movies": [
+        "prestige",
+        "inception",
+        "parasite",
+        "interstellar",
+        "whiplash",
+        "memento",
+        "coco",
+        "up"
+    ],
+    "people": [
+        "eloun musk",
+        "mostafa ouhri",
+        "osama elzero",
+        "hamid sar",
+        "donald trump"
+    ],
+    "countries": [
+        "Morocco",
+        "Egypt",
+        "Usa",
+        "China",
+        "Russia"
+    ]
+}

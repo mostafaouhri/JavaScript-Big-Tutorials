@@ -48,8 +48,15 @@ letterAndSpace.forEach(letter => {
     lettersGuess.append(span);
 });
 
-// set wrong attempts
+// set wrong & success attempts
 let wrongAttempts = 0;
+let successAttempts = 0;
+
+for (let i = 0; i < document.querySelectorAll('.letters-guess span').length; i++) {
+    if (document.querySelectorAll('.letters-guess span')[i].classList.contains('has-space')) {
+        successAttempts++;
+    };
+}
 
 // select the draw element
 let theDraw = document.querySelector('.hangman-draw');
@@ -68,6 +75,26 @@ document.addEventListener('click', (e) => {
             if (wordLetter === letter) {
                 theStatus = true;
                 document.querySelectorAll('.letters-guess span')[index].innerHTML = letter;
+                successAttempts++;
+
+                if (successAttempts === document.querySelectorAll('.letters-guess span').length) {
+                    let str;
+                    if (wrongAttempts < 4) {
+                        str = 'The Best';
+                    }
+                    else if (wrongAttempts >= 4 && wrongAttempts < 7) {
+                        str = 'Good';
+                    }
+                    if (wrongAttempts >= 7) {
+                        str = 'Bad';
+                    }
+
+                    swal.fire({
+                        title: "The task Completed",
+                        text: "Your Are: " + str,
+                        icon: "success",
+                    });
+                }
             };
         });
         // if letter is wrong 
@@ -88,7 +115,6 @@ document.addEventListener('click', (e) => {
             document.getElementById('success').play();
         };
     };
-    // console.log(theStatus);
 });
 
 function endGame() {

@@ -315,3 +315,7 @@ hr {
     border: 1px solid #ccc;
     color: white;
 }
+
+button.swal2-confirm.swal2-styled {
+    background-color: #009688;
+}

@@ -76,7 +76,53 @@ body {
     -ms-border-radius: 4px;
     -o-border-radius: 4px;
 }
-.movement .next:focus{
+
+.movement .next:focus {
     outline: none;
 }
-.bullets{}
+
+.movement .bullets {
+    border: 1px solid #dfdfdf;
+    background-color: white;
+    display: flex;
+    padding: 20px;
+}
+
+.movement .bullets .spans {
+    flex: 1;
+    display: flex;
+}
+
+.movement .bullets .spans>span {
+    width: 20px;
+    height: 20px;
+    background-color: #ddd;
+    margin-right: 5px;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+}
+
+.movement .bullets .spans>span.active {
+    background-color: #0075ff;
+}
+
+.results {}
+
+.results>span {
+    font-weight: bold;
+}
+
+.results>span.bad {
+    color: #dc0a0a;
+}
+
+.results>span.good {
+    color: #009688;
+}
+
+.results>span.perfect {
+    color: #0075ff;
+}

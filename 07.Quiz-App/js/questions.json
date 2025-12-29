@@ -1,69 +1,69 @@
 [
     {
-        "title": "what is DOM",
+        "title": "what is DOM:",
         "answer1": "document object module",
         "answer2": "document object Memory",
         "answer3": "many object Memory",
         "rightAnswer": "document object module"
     },
     {
-        "title": "what is Bom",
+        "title": "what is Bom:",
         "answer1": "brower object module",
         "answer2": "bable object Memory",
         "answer3": "table obb module",
         "rightAnswer": "brower object module"
     },
     {
-        "title": "choose high order function",
+        "title": "choose high order function:",
         "answer1": "document.createElement",
         "answer2": "filter",
         "answer3": "react",
         "rightAnswer": "filter"
     },
     {
-        "title": "what is [1,2,3]",
+        "title": "what is [1,2,3]:",
         "answer1": "variable",
         "answer2": "function",
         "answer3": "array",
         "rightAnswer": "array"
     },
     {
-        "title": "()=>{} is ?",
+        "title": "()=>{} is ?:",
         "answer1": "variable",
         "answer2": "arrow function",
         "answer3": "array",
         "rightAnswer": "arrow function"
     },
     {
-        "title": "choose event ",
+        "title": "choose event:",
         "answer1": "youtube",
         "answer2": "max",
         "answer3": "blur",
         "rightAnswer": "blur"
     },
     {
-        "title": "choose best practice writing style in js ",
+        "title": "choose best practice writing style in js:",
         "answer1": "backgroundColor",
         "answer2": "background_color",
         "answer3": "background-color",
         "rightAnswer": "backgroundColor"
     },
     {
-        "title": "choose string from  ",
+        "title": "choose string from:",
         "answer1": "'hamid'",
         "answer2": "123",
         "answer3": "12+8",
         "rightAnswer": "'hamid'"
     },
     {
-        "title": "choose number from ",
+        "title": "choose number from:",
         "answer1": "hamid",
         "answer2": "123",
         "answer3": "12partime",
         "rightAnswer": "123"
     },
     {
-        "title": "choose the correct from ",
+        "title": "choose the correct from:",
         "answer1": "12=12",
         "answer2": "12==12",
         "answer3": "12!=12",

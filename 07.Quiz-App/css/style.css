@@ -45,6 +45,10 @@ body {
     border-bottom: 1px solid #dfdfdf;
 }
 
+.answers .answer input[type="Radio"] {
+    cursor: pointer;
+}
+
 .answers .answer input[type="Radio"]:checked+label {
     color: #03a9f4;
 }
@@ -109,7 +113,9 @@ body {
     background-color: #0075ff;
 }
 
-.results {}
+.results {
+    display: none;
+}
 
 .results>span {
     font-weight: bold;

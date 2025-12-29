@@ -7,6 +7,7 @@ let next = document.querySelector('.next');
 let results = document.querySelector('.results');
 let resultFirstSpan = document.querySelector('.results>span:first-child');
 let resultLastSpan = document.querySelector('.results>span:last-child');
+let countdown = document.querySelector('.bullets .countdown');
 
 
 // fetch('js/questions.json')
@@ -23,6 +24,7 @@ getQuestions();
 // set option 
 let right = 0;
 let currentIndex = 0;
+let countdownInterval;
 
 function getQuestions() {
     let request = new XMLHttpRequest();
@@ -34,6 +36,8 @@ function getQuestions() {
             questionsCount[1].innerHTML = `/${questionsObject.length}`
             createBullets(questionsObject.length);
             addQuestionsData(questionsObject[currentIndex], questionsObject.length);
+            countdownTimer(5, questionsObject.length);
+
 
             // click on Next button 
             next.onclick = function () {
@@ -63,6 +67,8 @@ function getQuestions() {
 
                 // show results 
                 showResults(questionsObject.length);
+
+                countdownTimer(5, 100);
             };
         };
     };
@@ -79,7 +85,7 @@ function createBullets(count) {
             span.className = 'active';
         };
         document.querySelector('.bullets .spans').append(span);
-    }
+    };
 };
 
 function addQuestionsData(obj, count) {
@@ -177,5 +183,28 @@ function showResults(count) {
         results.style.backgroundColor = 'white';
         results.style.margin = '10px auto 0';
         results.style.textAlign = 'center';
+    };
+};
+
+// countdown timer
+function countdownTimer(duration, count) {
+    if (currentIndex < count) {
+        let minutes, seconds;
+        countdownInterval = setInterval(function () {
+            minutes = parseInt(duration / 60);
+            seconds = parseInt(duration % 60);
+
+            minutes = minutes < 10 ? `0${minutes}` : minutes;
+            seconds = seconds < 10 ? `0${seconds}` : seconds;
+
+            countdown.innerHTML = `${minutes} : ${seconds}`;
+
+            if (--duration < 0) {
+                clearInterval(countdownInterval);
+                console.log('finished')
+                // nextButton.click();
+            };
+
+        }, 1000);
     };
 };

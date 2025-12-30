@@ -29,6 +29,7 @@ body {
 .question h1 {
     font-family: emoji;
     margin-bottom: 0px;
+    padding-left: 15px;
 }
 
 .answers {
@@ -111,6 +112,12 @@ body {
 
 .movement .bullets .spans>span.active {
     background-color: #0075ff;
+}
+
+.movement .bullets .countdown {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0075ff;
 }
 
 .results {

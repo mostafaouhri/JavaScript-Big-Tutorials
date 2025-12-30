@@ -1,4 +1,4 @@
-let questionsCount = document.querySelectorAll('.info .count span');
+let questionsCount = document.querySelector('.info .count span');
 let bullets = document.querySelectorAll('.bullets .spans span');
 let nextButton = document.querySelector('.movement button.next');
 let questionContainer = document.getElementsByClassName('question')[0];
@@ -8,16 +8,8 @@ let results = document.querySelector('.results');
 let resultFirstSpan = document.querySelector('.results>span:first-child');
 let resultLastSpan = document.querySelector('.results>span:last-child');
 let countdown = document.querySelector('.bullets .countdown');
+let points = document.querySelector('.info .points');
 
-
-// fetch('js/questions.json')
-//     .then((response) => {
-//         return response.json();
-//     })
-//     .then((response) => {
-//         questionsCount[0].innerHTML = 1;
-//         questionsCount[1].innerHTML = `/${response.length}`
-//     });
 
 getQuestions();
 
@@ -32,8 +24,7 @@ function getQuestions() {
     request.onreadystatechange = function () {
         if (this.readyState === 4 && this.status === 200) {
             let questionsObject = JSON.parse(this.responseText);
-            questionsCount[0].innerHTML = 1;
-            questionsCount[1].innerHTML = `/${questionsObject.length}`
+            questionsCount.innerHTML = `1/${questionsObject.length}`;
             createBullets(questionsObject.length);
             addQuestionsData(questionsObject[currentIndex], questionsObject.length);
             countdownTimer(5, questionsObject.length);
@@ -43,6 +34,11 @@ function getQuestions() {
             next.onclick = function () {
                 // increase Index
                 currentIndex++;
+
+                // change Questions Count status 
+                if (currentIndex <= questionsObject.length) {
+                    questionsCount.innerHTML = `${currentIndex + 1}/${questionsObject.length}`;
+                };
 
                 // Right Answer
                 if (currentIndex < questionsObject.length) {
@@ -65,10 +61,12 @@ function getQuestions() {
                     handleActiveBullets();
                 };
 
+                // countdown Timer;
+                clearInterval(countdownInterval);
+                countdownTimer(5, questionsObject.length);
+
                 // show results 
                 showResults(questionsObject.length);
-
-                countdownTimer(5, 100);
             };
         };
     };
@@ -153,6 +151,7 @@ function handleActiveBullets() {
 
 // show results 
 function showResults(count) {
+    points.innerHTML = right < 10 ? `0${right} Points` : `${right} Points`;
     if (currentIndex === count) {
         questionContainer.remove();
         answersContainer.remove();
@@ -177,7 +176,7 @@ function showResults(count) {
             resultFirstSpan.innerHTML = 'Perfect, You\'re Amazing';
 
         };
-        resultLastSpan.innerHTML = `${right * 2}/20`;
+        resultLastSpan.innerHTML = `${right}/${count}`;
         results.style.display = 'block';
         results.style.padding = '40px';
         results.style.backgroundColor = 'white';
@@ -197,12 +196,11 @@ function countdownTimer(duration, count) {
             minutes = minutes < 10 ? `0${minutes}` : minutes;
             seconds = seconds < 10 ? `0${seconds}` : seconds;
 
-            countdown.innerHTML = `${minutes} : ${seconds}`;
+            countdown.innerHTML = `${minutes}:${seconds}`;
 
             if (--duration < 0) {
                 clearInterval(countdownInterval);
-                console.log('finished')
-                // nextButton.click();
+                nextButton.click();
             };
 
         }, 1000);
